@@ -1,0 +1,174 @@
+@import 'tailwindcss';
+@import 'tw-animate-css';
+
+@font-face { font-family: 'Aspekta'; font-weight: 500; font-display: swap; src: url('./assets/fonts/Aspekta-500.woff2') format('woff2'); }
+@font-face { font-family: 'Aspekta'; font-weight: 550; font-display: swap; src: url('./assets/fonts/Aspekta-550.woff2') format('woff2'); }
+@font-face { font-family: 'Aspekta'; font-weight: 600; font-display: swap; src: url('./assets/fonts/Aspekta-600.woff2') format('woff2'); }
+
+/*
+ * Screen sizes. No prefix = the 1440px Figma design.
+ *   laptop:   narrower than 1400px (small laptops, tablets held sideways)
+ *   tablet:   narrower than 1000px (tablets held upright)
+ *   compact:  narrower than 768px  (7 and 8 inch tablets)
+ *   phone:    narrower than 533px  (the 390px Figma design)
+ * Screens wider than 1920px use the same layout, enlarged (see the html rule below).
+ */
+@custom-variant laptop (@container (width < 1400px));
+@custom-variant tablet (@container (width < 1000px));
+@custom-variant compact (@container (width < 768px));
+@custom-variant phone (@container (width < 533px));
+
+@theme {
+  /*
+   * One spacing unit = one Figma pixel: w-609, gap-26 and pt-95 use the numbers from the 1440px frame.
+   * Below 1440px the unit shrinks with the page.
+   */
+  --spacing: min(0.0625rem, calc(100cqw / 1440));
+
+  --font-display: 'Aspekta', sans-serif;
+  --font-heading: 'Geist Variable', sans-serif;
+  --font-body: 'Inter', sans-serif;
+
+  --color-primary-50: #fff1f1;
+  --color-primary-100: #ffdfde;
+  --color-primary-600: #c30301;
+  --color-primary-700: #a00201;
+  --color-primary-800: #990000;
+  --color-primary-950: #340303;
+  --color-secondary-50: #f2fceb;
+  --color-secondary-950: #0f2a02;
+  --color-tertiary-50: #fffbeb;
+  --color-tertiary-100: #fff3c6;
+  --color-tertiary-950: #3b1e02;
+  --color-neutral-50: #faf9f9;
+  --color-neutral-100: #f4f2f2;
+  --color-neutral-200: #e7e4e4;
+  --color-neutral-300: #d4d0d0;
+  --color-neutral-500: #787171;
+  --color-neutral-600: #575151;
+  --color-neutral-700: #433e3e;
+  --color-neutral-800: #292525;
+  --color-neutral-900: #1a1717;
+  --color-neutral-950: #0d0b0b;
+
+  /* Names shadcn/ui components expect, pointed at the semantic tokens in Figma. */
+  --color-popover: #ffffff;                                 /* bg/page */
+  --color-popover-foreground: var(--color-neutral-900);     /* text/primary */
+  --color-muted-foreground: var(--color-neutral-500);       /* text/muted */
+  --color-accent: var(--color-neutral-100);                 /* bg/muted */
+  --color-accent-foreground: var(--color-neutral-900);      /* text/primary */
+  --color-border: var(--color-neutral-200);                 /* border/default */
+  --color-input: var(--color-neutral-500);                  /* border/strong */
+  --color-ring: var(--color-neutral-300);                   /* selected form fields */
+  --color-destructive: var(--color-primary-600);
+
+  /* The last value is the Figma size; the first is the smallest it gets on laptops and tablets. */
+  --text-display: clamp(2.5rem, calc(100cqw * 64 / 1440), 4rem);
+  --text-display--line-height: 1.125;
+  --text-display--letter-spacing: -0.02em;
+  --text-h2: clamp(1.75rem, calc(100cqw * 40 / 1440), 2.5rem);
+  --text-h2--line-height: 1.2;
+  --text-h2--letter-spacing: -0.015em;
+  --text-h3: clamp(1.5rem, calc(100cqw * 32 / 1440), 2rem);
+  --text-h3--line-height: 1.25;
+  --text-h3--letter-spacing: -0.01em;
+  --text-h4: clamp(1.25rem, calc(100cqw * 24 / 1440), 1.5rem);
+  --text-h4--line-height: calc(4 / 3);
+  --text-h4--letter-spacing: -0.005em;
+  --text-body-xl: clamp(1.125rem, calc(100cqw * 20 / 1440), 1.25rem);
+  --text-body-xl--line-height: 1.6;
+  --text-body-lg: clamp(1rem, calc(100cqw * 18 / 1440), 1.125rem);
+  --text-body-lg--line-height: calc(14 / 9);
+  --text-body-md: clamp(0.9375rem, calc(100cqw * 16 / 1440), 1rem);
+  --text-body-md--line-height: 1.5;
+  --text-label-md: 0.875rem;
+  --text-label-md--line-height: calc(10 / 7);
+  --text-eyebrow: 0.875rem;
+  --text-eyebrow--line-height: calc(10 / 7);
+  --text-eyebrow--letter-spacing: 0.08em;
+
+  --animate-marquee: marquee 24s linear infinite;
+  @keyframes marquee {
+    to { transform: translateX(calc(var(--strip-width) * -1)); }
+  }
+}
+
+/* Page margins on tablets, where the Figma margin would shrink too far. */
+@utility gutter {
+  padding-inline: 2.5rem;
+  @variant compact { padding-inline: 1.5rem; }
+  @variant phone { padding-inline: 1.25rem; }
+}
+
+/* Browsers and Figma round text baselines differently. nudge-px lines them up. */
+@utility nudge-px {
+  position: relative;
+  top: 0.0625rem;
+}
+
+/* 24px Geist headings. Keeps the font's joined letters (tt, fi), which letter spacing would switch off. */
+@utility heading-h4 {
+  position: relative;
+  top: var(--heading-nudge);
+  font-family: var(--font-heading);
+  font-size: var(--text-h4);
+  line-height: var(--text-h4--line-height);
+  letter-spacing: var(--text-h4--letter-spacing);
+  font-feature-settings: 'liga' 1, 'calt' 1;
+}
+
+/* Text sizes from the 390px design, and the width of one set of logos in the moving strip. */
+#root > div {
+  --strip-width: 95.6875rem;
+  --heading-nudge: 0.0625rem;
+
+  @variant phone {
+    --strip-width: 75rem;
+    --heading-nudge: 0rem;
+    --text-display: 2.25rem;
+    --text-display--line-height: calc(44 / 36);
+    --text-h2: 1.75rem;
+    --text-h2--line-height: calc(36 / 28);
+    --text-h3: 1.5rem;
+    --text-h3--line-height: calc(32 / 24);
+    --text-h3--letter-spacing: -0.005em;
+    --text-h4: 1.25rem;
+    --text-h4--line-height: 1.4;
+    --text-h4--letter-spacing: 0em;
+    --text-body-xl: 1.125rem;
+    --text-body-xl--line-height: calc(28 / 18);
+    --text-body-md: 1rem;
+  }
+}
+
+@layer base {
+  /*
+   * All sizes are in rem. Up to 1920px wide, 1rem is 16px. Beyond that it grows with the screen,
+   * up to double at 4K and above, and never faster than the screen height allows (for ultrawides).
+   */
+  html { font-size: clamp(100%, min(calc(100vw / 120), calc(100vh / 56)), 200%); }
+  body { background: #fff; font-family: var(--font-body); -webkit-font-smoothing: antialiased; }
+  #root { container-type: inline-size; }
+  a, button { cursor: pointer; }
+  :focus-visible { outline: 2px solid #c30301; outline-offset: 3px; }
+}
+
+/*
+ * Scroll animation. Elements marked data-reveal fade in and slide up once, as they enter the screen.
+ * People who ask their device for less motion see everything straight away.
+ */
+@media screen and (prefers-reduced-motion: no-preference) {
+  :root {
+    --reveal-distance: 24px;
+    --reveal-duration: 800ms;
+    @media (width < 533px) { --reveal-distance: 16px; }
+  }
+  [data-reveal='']:not(:focus-within) { opacity: 0; }
+  [data-reveal='shown'] {
+    animation: reveal var(--reveal-duration) cubic-bezier(0.2, 0.65, 0.3, 1) var(--reveal-delay, 0ms) backwards;
+  }
+}
+/* No end state: each element settles on its own opacity and position. */
+@keyframes reveal {
+  from { opacity: 0; translate: var(--tw-translate-x, 0) var(--reveal-distance); }
+}

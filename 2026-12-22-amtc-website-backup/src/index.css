@@ -1,0 +1,91 @@
+@import 'tailwindcss';
+
+@font-face { font-family: 'Aspekta'; font-weight: 500; font-display: swap; src: url('./assets/fonts/Aspekta-500.woff2') format('woff2'); }
+@font-face { font-family: 'Aspekta'; font-weight: 550; font-display: swap; src: url('./assets/fonts/Aspekta-550.woff2') format('woff2'); }
+@font-face { font-family: 'Aspekta'; font-weight: 600; font-display: swap; src: url('./assets/fonts/Aspekta-600.woff2') format('woff2'); }
+
+@theme {
+  /*
+   * One spacing unit = one Figma pixel.
+   * w-609, gap-26, pt-95 and so on use the exact numbers from the 1440px frame.
+   * Below 1440px the unit shrinks with the page so layout and images scale;
+   * headings shrink a little, body text stays at its Figma size.
+   */
+  --spacing: min(1px, calc(100cqw / 1440));
+
+  --font-display: 'Aspekta', sans-serif;
+  --font-heading: 'Geist Variable', sans-serif;
+  --font-body: 'Inter', sans-serif;
+
+  --color-primary-50: #fff1f1;
+  --color-primary-100: #ffdfde;
+  --color-primary-600: #c30301;
+  --color-primary-700: #a00201;
+  --color-primary-950: #340303;
+  --color-secondary-50: #f2fceb;
+  --color-secondary-950: #0f2a02;
+  --color-tertiary-50: #fffbeb;
+  --color-tertiary-100: #fff3c6;
+  --color-tertiary-950: #3b1e02;
+  --color-neutral-50: #faf9f9;
+  --color-neutral-100: #f4f2f2;
+  --color-neutral-200: #e7e4e4;
+  --color-neutral-300: #d4d0d0;
+  --color-neutral-700: #433e3e;
+  --color-neutral-800: #292525;
+  --color-neutral-900: #1a1717;
+  --color-neutral-950: #0d0b0b;
+
+  --text-display: clamp(44px, calc(100cqw * 64 / 1440), 64px);
+  --text-display--line-height: 1.125;
+  --text-display--letter-spacing: -0.02em;
+  --text-h2: clamp(28px, calc(100cqw * 40 / 1440), 40px);
+  --text-h2--line-height: 1.2;
+  --text-h2--letter-spacing: -0.015em;
+  --text-h3: 32px;
+  --text-h3--line-height: 40px;
+  --text-h3--letter-spacing: -0.01em;
+  --text-h4: clamp(20px, calc(100cqw * 24 / 1440), 24px);
+  --text-h4--line-height: 1.3333;
+  --text-h4--letter-spacing: -0.005em;
+  --text-body-xl: 20px;
+  --text-body-xl--line-height: 32px;
+  --text-body-lg: 18px;
+  --text-body-lg--line-height: 28px;
+  --text-body-md: 16px;
+  --text-body-md--line-height: 24px;
+  --text-label-md: 14px;
+  --text-label-md--line-height: 20px;
+  --text-eyebrow: 14px;
+  --text-eyebrow--line-height: 20px;
+  --text-eyebrow--letter-spacing: 0.08em;
+
+  --animate-marquee: marquee 24s linear infinite;
+  @keyframes marquee {
+    to { transform: translateX(-1531px); }
+  }
+}
+
+/* Browsers and Figma round text baselines differently. nudge-px lines them up. */
+@utility nudge-px {
+  position: relative;
+  top: 1px;
+}
+
+/* 24px Geist headings. Keeps the font's joined letters (tt, fi), which letter spacing would switch off. */
+@utility heading-h4 {
+  position: relative;
+  top: 1px;
+  font-family: var(--font-heading);
+  font-size: var(--text-h4);
+  line-height: var(--text-h4--line-height);
+  letter-spacing: var(--text-h4--letter-spacing);
+  font-feature-settings: 'liga' 1, 'calt' 1;
+}
+
+@layer base {
+  body { background: #fff; font-family: var(--font-body); -webkit-font-smoothing: antialiased; }
+  #root { container-type: inline-size; }
+  a, button { cursor: pointer; }
+  :focus-visible { outline: 2px solid #c30301; outline-offset: 3px; }
+}
