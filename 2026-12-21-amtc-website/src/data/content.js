@@ -23,6 +23,10 @@ import bethel from '../assets/images/hospital-bethel.webp'
 import kobby from '../assets/images/director-kobby.webp'
 import frimpong from '../assets/images/director-frimpong.webp'
 import ampomah from '../assets/images/director-ampomah.webp'
+import mensah from '../assets/images/director-mensah.webp'
+import mensahPhone from '../assets/images/director-mensah-phone.webp'
+import okyere from '../assets/images/director-okyere.webp'
+import okyerePhone from '../assets/images/director-okyere-phone.webp'
 
 import esp from '../assets/hotels/esp.webp'
 import labadi from '../assets/hotels/labadi.webp'
@@ -68,13 +72,14 @@ export const partnerLogos = [
   { name: 'LuccaHealth', src: luccaLogo, w: 211, h: 30, phone: [96, 13.6] },
 ]
 
+/* phoneImage is for photos the mobile design frames differently. */
 export const directors = [
   { name: 'Dr Kobby Appiah Sakyi', role: 'President of the AMTC Council', image: kobby },
   { name: 'Mr Emmanuel Frimpong', role: 'Vice-President of the AMTC Council', image: frimpong },
   { name: 'Dr Opoku Ware Ampomah', role: 'Board member of the AMTC Council', image: ampomah },
   { name: 'Mr Charles Antwi (Esq)', role: 'Board member of the AMTC Council' },
-  { name: 'Mr Paul Mensah', role: 'Board member of the AMTC Council' },
-  { name: 'Hon Thomas Okyere', role: 'Board member of the AMTC Council' },
+  { name: 'Mr Paul Mensah', role: 'Board member of the AMTC Council', image: mensah, phoneImage: mensahPhone },
+  { name: 'Hon Thomas Okyere', role: 'Board chairman of the AMTC Council', image: okyere, phoneImage: okyerePhone },
 ]
 
 export const hospitals = [
