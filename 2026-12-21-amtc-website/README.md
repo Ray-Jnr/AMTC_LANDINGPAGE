@@ -1,6 +1,6 @@
 # AMTC website
 
-Landing page for the Africa Medical Tourism Council. React, Vite and Tailwind CSS. Phones, tablets, laptops and desktops, from 280px to 7680px wide.
+Landing page for the African Medical Tourism Council. React, Vite and Tailwind CSS. Phones, tablets, laptops and desktops, from 280px to 7680px wide.
 
 ## Run it
 
@@ -31,6 +31,10 @@ Tailwind classes with no prefix are the 1440px Figma design. Prefixes adjust it 
 - `phone:` under 533px, matched to the 390px Figma design
 
 Above 1920px the same layout is enlarged, up to double size. The rule is on `html` in `src/index.css`.
+
+## Footer links
+
+Add the social media addresses and the privacy policy address in `src/data/content.js` (`socialLinks` and `PRIVACY_POLICY_URL`). Until an address is added, its name shows in the footer but cannot be clicked.
 
 ## Scroll animation
 

@@ -58,6 +58,24 @@ export const navLinks = [
   { label: 'FAQ', width: 31, target: 'faq' },
 ]
 
+/* width is the Figma text width on desktop. */
+export const footerLinks = [
+  { label: 'About', width: 41, target: 'about' },
+  { label: 'How it Works', width: 89, target: 'how-it-works' },
+  { label: 'Partners', width: 58, target: 'partners' },
+  { label: 'FAQ', width: 28, target: 'faq' },
+  { label: 'Start an enquiry', width: 108, target: 'enquiry' },
+]
+
+/* Paste each full address, starting with https://. Until then the name shows but cannot be clicked. */
+export const socialLinks = [
+  { label: 'Instagram', width: 88, url: '' },
+  { label: 'TikTok', width: 64, url: '' },
+  { label: 'LinkedIn', width: 77, url: '' },
+  { label: 'X', width: 30, url: '' },
+]
+export const PRIVACY_POLICY_URL = ''
+
 /* w and h are the Figma sizes on desktop, phone is [w, h] in the 390px design. */
 export const partnerLogos = [
   { name: 'Britannia Medical Centre', src: britanniaLogo, w: 117, h: 30, phone: [96, 24.6] },

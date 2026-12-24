@@ -10,6 +10,7 @@ import Hospitals from './sections/Hospitals.jsx'
 import PartnerHotels from './sections/PartnerHotels.jsx'
 import Faq from './sections/Faq.jsx'
 import Enquiry from './sections/Enquiry.jsx'
+import Footer from './sections/Footer.jsx'
 
 export default function App() {
   useScrollReveal()
@@ -29,6 +30,7 @@ export default function App() {
         <Faq />
         <Enquiry />
       </main>
+      <Footer />
     </div>
   )
 }

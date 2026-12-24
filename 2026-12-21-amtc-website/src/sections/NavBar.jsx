@@ -34,7 +34,7 @@ export default function NavBar() {
     <header className="relative z-10 bg-white">
       <div className="mx-auto flex h-[4.5rem] w-1440 items-center justify-between px-100 tablet:gutter compact:h-[4rem]">
         <a href="#top" onClick={(event) => scrollToSection(event, 'root')} aria-label="AMTC home">
-          <img src={logo} alt="Africa Medical Tourism Council" className="h-[2.5rem] w-[2.9375rem] object-cover" />
+          <img src={logo} alt="African Medical Tourism Council" className="h-[2.5rem] w-[2.9375rem] object-cover" />
         </a>
 
         <nav aria-label="Main" className="flex items-center gap-[2rem] compact:hidden">
